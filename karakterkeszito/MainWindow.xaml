@@ -13,9 +13,20 @@
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
             <Label Content="Karakter beállítás"/>
+            <Label Content="Karakter neve" />
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox ItemsSource="{Binding Races}" SelectedItem="{Binding SelectedRace}"/>
+            <Label Content="Karakter" />
+            <ComboBox ItemsSource="{Binding CharacterClasses}" SelectedItem="{Binding SelectedClass}" />
+            <Label Content="Szint"/>
+            <Slider Minimum="1" Maximum="50" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Level}" />
         </StackPanel>
         <StackPanel Grid.Column="1">
            <Label Content="Karakter adatai" />
+            <Label Content="{Binding Name}" />
+            <Label Content="{Binding SelectedRace}" />
+            <Label Content="{Binding SelectedClass}" />
+            <Label Content="{Binding Level}" />
         </StackPanel>
     </Grid>
 </Window>

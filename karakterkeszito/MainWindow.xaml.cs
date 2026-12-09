@@ -19,6 +19,7 @@ namespace karakterkeszito
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new ViewModel();
         }
     }
 }
