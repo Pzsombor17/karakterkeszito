@@ -6,13 +6,78 @@
         xmlns:local="clr-namespace:karakterkeszito"
         mc:Ignorable="d"
         Title="Karakterkészítő"  Height="750" Width="1000" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="DarkSlateGray"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TickFrequency" Value="1"/>
+            <Setter Property="IsSnapToTickEnabled" Value="True"/>
+            
+            
+        </Style>
+        <Style TargetType="Label" x:Key="title">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="Foreground" Value="DarkBlue"/>
+        </Style>
+        <Style TargetType="Label" x:Key="subtitle">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="22"/>
+        </Style>
+        <Style TargetType="StackPanel" x:Key="grey">
+            <Setter Property="Background" Value="WhiteSmoke"/>
+        </Style>
+        <Style TargetType="Separator">
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="Label" x:Key="calculated">
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style TargetType="Label" x:Key="red" BasedOn="{StaticResource calculated}">
+            <Setter Property="Foreground" Value="Red"/>
+        </Style>
+        <Style TargetType="Label" x:Key="orange" BasedOn="{StaticResource calculated}">
+            <Setter Property="Foreground" Value="DarkOrange"/>
+        </Style>
+        <Style TargetType="Label" x:Key="green" BasedOn="{StaticResource calculated}">
+            <Setter Property="Foreground" Value="DarkGreen"/>
+        </Style>
+        <Style TargetType="Label" x:Key="purple" BasedOn="{StaticResource calculated}">
+            <Setter Property="Foreground" Value="Purple"/>
+        </Style>
+        <Style TargetType="Label" x:Key="blue" BasedOn="{StaticResource calculated}">
+            <Setter Property="Foreground" Value="DarkBlue"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <StackPanel Grid.Column="0">
-            <Label Content="Karakter beállítás"/>
+        <StackPanel Grid.Column="0" >
+            <Label Content="Karakter beállítás" Style="{StaticResource title}"/>
             <Label Content="Karakter neve" />
             <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
             <ComboBox ItemsSource="{Binding Races}" SelectedItem="{Binding SelectedRace}"/>
@@ -20,13 +85,60 @@
             <ComboBox ItemsSource="{Binding CharacterClasses}" SelectedItem="{Binding SelectedClass}" />
             <Label Content="Szint"/>
             <Slider Minimum="1" Maximum="50" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Level}" />
+            <Label Content="Erő"/>
+            <Slider Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Strength}" />
+            <Separator/>
+            <Label Content="Felszerelés" Style="{StaticResource subtitle}" />
+            <CheckBox Content="Pajzs" IsChecked="{Binding HasShield}"/>
+            <CheckBox Content="Legendás fegyverek" IsChecked="{Binding HasLegendaryWeapon}"/>
+            <CheckBox Content="Amulett" IsChecked="{Binding HasAmulett}"/>
+            
+
         </StackPanel>
-        <StackPanel Grid.Column="1">
-           <Label Content="Karakter adatai" />
-            <Label Content="{Binding Name}" />
-            <Label Content="{Binding SelectedRace}" />
-            <Label Content="{Binding SelectedClass}" />
-            <Label Content="{Binding Level}" />
+        <StackPanel Grid.Column="1" Style="{StaticResource grey}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <Label Content="Karakter adatai" Style="{StaticResource title}"/>
+                    <Label Content="Név" />
+                    <Label Content="Kaszt" />
+                    <Label Content="klassz" />
+                    <Label Content="Level" />
+                    <Label Content="Erő" />
+                    <Label Content="Pajzs" />
+                    <Label Content="Van fegyver" />
+                    <Label Content="Amulett" />
+                    <Separator/>
+                    <Label Content="Számított értékek" Style="{StaticResource subtitle}"/>
+                    <Label Content="Életerő"/>
+                    <Label Content="Támadás"/>
+                    <Label Content="Védekezés"/>
+                    <Label Content="Mana"/>
+                    <Label Content="Harci érték"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <Label Content="{Binding Name}" />
+                    <Label Content="{Binding SelectedRace}" />
+                    <Label Content="{Binding SelectedClass}" />
+                    <Label Content="{Binding Level}" />
+                    <Label Content="{Binding Strength}" />
+                    <Label Content="{Binding HasShield}" />
+                    <Label Content="{Binding HasLegendaryWeapon}" />
+                    <Label Content="{Binding HasAmulett}" />
+                    <Separator/>
+                    <Label Content=""/>
+                    <Label Content="{Binding Health}" Style="{StaticResource red}"/>
+                    <Label Content="{Binding AttackPower}" Style="{StaticResource orange}"/>
+                    <Label Content="{Binding Defense}" Style="{StaticResource green}"/>
+                    <Label Content="{Binding Mana}" Style="{StaticResource purple}"/>
+                    <Label Content="{Binding CombatPower}" Style="{StaticResource blue}"/>
+                </StackPanel>
+
+            
+            </Grid>
         </StackPanel>
     </Grid>
 </Window>
